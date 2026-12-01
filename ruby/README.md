@@ -7,6 +7,7 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Ruby](https://docs
 ```
 ruby/
 ├── Gemfile
+├── mise.toml                # Ruby version
 ├── .env                     # AOC_COOKIE, not committed (copy .env-template)
 ├── challenges/
 │   ├── shared/solution.rb   # base class of every solution
@@ -25,7 +26,7 @@ ruby/
 
 Requirements:
 
-- Ruby 3.3 or later (the benchmarks below ran on 3.3.4; Ruby 4.0 also works) and Bundler
+- Ruby 4.0.9, pinned in `mise.toml` (run `mise install`), and Bundler. The benchmarks below ran on Ruby 3.3.4
 - [GLPK](https://www.gnu.org/software/glpk/), only for 2025 day 10 part 2 (`sudo pacman -S glpk` on Arch Linux)
 
 ```sh
