@@ -105,7 +105,9 @@ pub const Client = struct {
                 .user_agent = .{ .override = c.user_agent },
                 .content_type = if (form != null) .{ .override = "application/x-www-form-urlencoded" } else .default,
             },
-            .privileged_headers = &.{.{ .name = "cookie", .value = c.cookie }},
+            // Not `privileged_headers`: std.http.Client (0.17.1) never writes those
+            // to the request. Redirects aren't followed, so the cookie can't leak.
+            .extra_headers = &.{.{ .name = "cookie", .value = c.cookie }},
         });
         switch (result.status) {
             .ok => return body.written(),
