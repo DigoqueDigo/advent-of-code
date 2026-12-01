@@ -1,6 +1,65 @@
-# <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg" width="32" /> Advent of Code
+# <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg" width="32" /> Advent of Code in Ruby
 
-Solutions for [Advent of Code](https://adventofcode.com/) in [Ruby](https://docs.ruby-lang.org/en/master/index.html)
+Solutions for [Advent of Code](https://adventofcode.com/) in [Ruby](https://docs.ruby-lang.org/en/master/index.html), using [aoc_rb](https://github.com/pacso/aoc_rb) to fetch puzzles, run solutions and submit answers.
+
+## Layout
+
+```
+ruby/
+├── Gemfile
+├── .env                     # AOC_COOKIE, not committed (copy .env-template)
+├── challenges/
+│   ├── shared/solution.rb   # base class of every solution
+│   └── 2025/
+│       └── 01/
+│           ├── solution.rb
+│           ├── input.txt    # not committed
+│           ├── part_1.md    # not committed
+│           └── part_2.md    # not committed
+└── spec/
+    └── 2025/
+        └── 01/solution_spec.rb
+```
+
+## Setup
+
+Requirements:
+
+- Ruby 3.3 or later (the benchmarks below ran on 3.3.4; Ruby 4.0 also works) and Bundler
+- [GLPK](https://www.gnu.org/software/glpk/), only for 2025 day 10 part 2 (`sudo pacman -S glpk` on Arch Linux)
+
+```sh
+cd ruby
+bundle install
+cp .env-template .env
+```
+
+Then paste your session cookie into `.env` as `AOC_COOKIE=...`. To get it, log in to [adventofcode.com](https://adventofcode.com), open the browser's developer tools and copy the value of the `session` cookie (Application/Storage → Cookies).
+
+## Usage
+
+All commands run from `ruby/`. Without `-y` and `-d` they use today's date.
+
+```sh
+bundle exec aoc prep -y 2025 -d 1     # download input.txt and part_1.md, create solution.rb and its spec
+bundle exec aoc output -y 2025 -d 1   # run both parts and show the answers and times
+bundle exec aoc exec -y 2025 -d 1     # run the current part and offer to submit it
+bundle exec aoc spec -y 2025 -d 1     # run the day's specs
+bundle exec aoc spec --all            # run every spec
+bundle exec aoc help                  # list every command
+```
+
+`exec` runs part 2 if `part_2.md` exists, part 1 otherwise. After a right answer to part 1 it downloads `part_2.md`.
+
+### Writing a solution
+
+Each day is a class (`Year2025::Day01`) that inherits from `challenges/shared/solution.rb` and implements `part_1` and `part_2`:
+
+- `data` returns the input as an array of lines, or a single string for one-line inputs
+- override `process_input(line)` to parse each line, and `process_dataset(set)` to transform the whole array
+- `@input` holds the raw input
+
+Use the examples from `part_1.md` in the spec, and once a part is solved, add a test for your answer so refactors can't break it.
 
 ## Benchmarks
 
