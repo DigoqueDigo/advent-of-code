@@ -77,21 +77,16 @@ Time each solution takes to parse the input and compute the answer, as reported 
 
 | Day | Part 1 | Part 2 | Total |
 |:---:|-------:|-------:|------:|
-| [01](https://adventofcode.com/2025/day/1) | 🟢 2.19 ms | 🟢 1.54 ms | 3.74 ms |
-| [02](https://adventofcode.com/2025/day/2) | 🔴 1.29 s | 🔴 2.01 s | 3.31 s |
-| [03](https://adventofcode.com/2025/day/3) | 🟢 10.17 ms | 🟢 15.84 ms | 26.00 ms |
-| [04](https://adventofcode.com/2025/day/4) | 🟢 31.74 ms | 🟡 898.64 ms | 930.38 ms |
-| [05](https://adventofcode.com/2025/day/5) | 🟢 9.46 ms | 🟢 71 µs | 9.54 ms |
-| [06](https://adventofcode.com/2025/day/6) | 🟢 79.09 ms | 🟢 11.13 ms | 90.21 ms |
-| [07](https://adventofcode.com/2025/day/7) | 🟢 15.58 ms | 🟢 11.15 ms | 26.73 ms |
-| [08](https://adventofcode.com/2025/day/8) | 🟡 336.59 ms | 🟢 21.45 ms | 358.04 ms |
-| [09](https://adventofcode.com/2025/day/9) | 🟢 35.62 ms | 🔴 3.44 s | 3.48 s |
-| [10](https://adventofcode.com/2025/day/10) | 🟡 220.05 ms | 🟡 114.99 ms | 335.03 ms |
-| [11](https://adventofcode.com/2025/day/11) | 🟢 2.63 ms | 🟢 3.95 ms | 6.59 ms |
-| [12](https://adventofcode.com/2025/day/12) | 🟢 4.94 ms | — | 4.94 ms |
+| [01](https://adventofcode.com/2025/day/1) | 2.19 ms | 1.54 ms | 3.74 ms |
+| [02](https://adventofcode.com/2025/day/2) | 1.29 s | 2.01 s | 3.31 s |
+| [03](https://adventofcode.com/2025/day/3) | 10.17 ms | 15.84 ms | 26.00 ms |
+| [04](https://adventofcode.com/2025/day/4) | 31.74 ms | 898.64 ms | 930.38 ms |
+| [05](https://adventofcode.com/2025/day/5) | 9.46 ms | 71 µs | 9.54 ms |
+| [06](https://adventofcode.com/2025/day/6) | 79.09 ms | 11.13 ms | 90.21 ms |
+| [07](https://adventofcode.com/2025/day/7) | 15.58 ms | 11.15 ms | 26.73 ms |
+| [08](https://adventofcode.com/2025/day/8) | 336.59 ms | 21.45 ms | 358.04 ms |
+| [09](https://adventofcode.com/2025/day/9) | 35.62 ms | 3.44 s | 3.48 s |
+| [10](https://adventofcode.com/2025/day/10) | 220.05 ms | 114.99 ms | 335.03 ms |
+| [11](https://adventofcode.com/2025/day/11) | 2.63 ms | 3.95 ms | 6.59 ms |
+| [12](https://adventofcode.com/2025/day/12) | 4.94 ms | — | 4.94 ms |
 | **All** | **2.04 s** | **6.53 s** | **8.57 s** |
-
-🟢 under 100 ms · 🟡 under 1 s · 🔴 1 s or more · Day 12 has no part 2 puzzle
-
-> [!NOTE]
-> Times vary with system load, so read them as a comparison between days and parts rather than exact values.
