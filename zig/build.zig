@@ -23,10 +23,11 @@ pub fn build(b: *std.Build) void {
     b.step("fetch", "Download input and puzzle text, create solution.zig from template/")
         .dependOn(&runTool(b, fetch, opt_year, opt_day).step);
 
-    // zig build run / test: one day, defaulting to the latest one in src/
+    // zig build run / test / submit: one day, defaulting to the latest one in src/
     const days = findDays(b);
     const run_step = b.step("run", "Run a day (-Dyear, -Dday)");
     const test_step = b.step("test", "Test a day (-Dyear, -Dday)");
+    const submit_step = b.step("submit", "Submit the answer of a day (-Dyear, -Dday)");
 
     if (selectDay(days, opt_year, opt_day)) |day| {
         if (dayExists(b, day)) {
@@ -34,18 +35,24 @@ pub fn build(b: *std.Build) void {
             b.installArtifact(exe);
             run_step.dependOn(&b.addRunArtifact(exe).step);
             test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = exe.root_module })).step);
+
+            const run_submit = runTool(b, addTool(b, "submit"), day.year, day.day);
+            run_submit.addArtifactArg(exe);
+            run_submit.stdio = .inherit; // asks for confirmation
+            submit_step.dependOn(&run_submit.step);
         } else {
             const msg = b.fmt("{s} does not exist, run: zig build fetch -Dyear={d} -Dday={d}", .{ solutionPath(b, day), day.year, day.day });
-            for ([_]*std.Build.Step{ run_step, test_step }) |step| step.dependOn(&b.addFail(msg).step);
+            for ([_]*std.Build.Step{ run_step, test_step, submit_step }) |step| step.dependOn(&b.addFail(msg).step);
         }
     } else {
         const msg = "No solutions in src/ yet, run: zig build fetch";
-        for ([_]*std.Build.Step{ run_step, test_step }) |step| step.dependOn(&b.addFail(msg).step);
+        for ([_]*std.Build.Step{ run_step, test_step, submit_step }) |step| step.dependOn(&b.addFail(msg).step);
     }
 
-    // zig build test-all: every day in src/, plus util
+    // zig build test-all: every day in src/, plus util and the tools
     const test_all = b.step("test-all", "Test every day in src/");
     test_all.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = util })).step);
+    test_all.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = addTool(b, "submit").root_module })).step);
     for (days) |day| {
         const exe = addDay(b, day, target, optimize, util);
         test_all.dependOn(&b.addRunArtifact(b.addTest(.{ .name = exe.name, .root_module = exe.root_module })).step);

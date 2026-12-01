@@ -1,5 +1,6 @@
 //! Advent of Code {{year}}, day {{day}}: https://adventofcode.com/{{year}}/day/{{day}}
-//! Puzzle text in part_1.md / part_2.md (run `zig build fetch` again after part 1 to get part 2).
+//! Puzzle text in part_1.md / part_2.md. `zig build submit` sends the answer
+//! (part 2 once part_2.md exists) and downloads part 2 after a right part 1.
 
 const std = @import("std");
 const util = @import("util");

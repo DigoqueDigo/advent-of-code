@@ -1,4 +1,4 @@
-//! Shared by the tools in this folder: the adventofcode.com
+//! Shared by `zig build fetch` and `zig build submit`: the adventofcode.com
 //! client, the .env file and the puzzle text in Markdown.
 //!
 //! Needs AOC_COOKIE (your adventofcode.com session cookie) in the environment or in .env.
@@ -85,6 +85,11 @@ pub const Client = struct {
 
     pub fn get(c: *Client, url: []const u8) ![]u8 {
         return c.request(url, null);
+    }
+
+    /// POSTs an `application/x-www-form-urlencoded` body.
+    pub fn post(c: *Client, url: []const u8, form: []const u8) ![]u8 {
+        return c.request(url, form);
     }
 
     fn request(c: *Client, url: []const u8, form: ?[]const u8) ![]u8 {
