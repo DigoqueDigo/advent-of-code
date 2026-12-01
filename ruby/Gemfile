@@ -7,3 +7,5 @@ git_source(:github) {|repo_name| "https://github.com/#{repo_name}" }
 gem "aoc_rb"
 gem "glpk"
 gem "opt-rb"
+# No longer a default gem since Ruby 4.0, but aoc_rb requires it
+gem "benchmark"
