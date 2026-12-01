@@ -6,14 +6,22 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const opt_year = b.option(u16, "year", "Puzzle year (default: latest day in src/)");
-    const opt_day = b.option(u8, "day", "Puzzle day (default: latest day in src/)");
+    const opt_year = b.option(u16, "year", "Puzzle year (default: latest day in src/, or the current event for fetch)");
+    const opt_day = b.option(u8, "day", "Puzzle day (default: latest day in src/, or today for fetch)");
 
     const util = b.createModule(.{
         .root_source_file = b.path("src/util.zig"),
         .target = target,
         .optimize = optimize,
     });
+
+    // zig build fetch: input + puzzle text + solution.zig from the template.
+    // Today's date is resolved by the tool when it runs, not here, so the
+    // cached build configuration doesn't get stuck on the day it was made.
+    const fetch = addTool(b, "fetch");
+    fetch.root_module.addAnonymousImport("template", .{ .root_source_file = b.path("template/solution.zig") });
+    b.step("fetch", "Download input and puzzle text, create solution.zig from template/")
+        .dependOn(&runTool(b, fetch, opt_year, opt_day).step);
 
     // zig build run / test: one day, defaulting to the latest one in src/
     const days = findDays(b);
@@ -27,11 +35,11 @@ pub fn build(b: *std.Build) void {
             run_step.dependOn(&b.addRunArtifact(exe).step);
             test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = exe.root_module })).step);
         } else {
-            const msg = b.fmt("{s} does not exist", .{solutionPath(b, day)});
+            const msg = b.fmt("{s} does not exist, run: zig build fetch -Dyear={d} -Dday={d}", .{ solutionPath(b, day), day.year, day.day });
             for ([_]*std.Build.Step{ run_step, test_step }) |step| step.dependOn(&b.addFail(msg).step);
         }
     } else {
-        const msg = "No solutions in src/ yet";
+        const msg = "No solutions in src/ yet, run: zig build fetch";
         for ([_]*std.Build.Step{ run_step, test_step }) |step| step.dependOn(&b.addFail(msg).step);
     }
 
@@ -42,6 +50,27 @@ pub fn build(b: *std.Build) void {
         const exe = addDay(b, day, target, optimize, util);
         test_all.dependOn(&b.addRunArtifact(b.addTest(.{ .name = exe.name, .root_module = exe.root_module })).step);
     }
+}
+
+/// tools/<name>.zig, built for the machine running the build.
+fn addTool(b: *std.Build, name: []const u8) *std.Build.Step.Compile {
+    return b.addExecutable(.{
+        .name = name,
+        .root_module = b.createModule(.{
+            .root_source_file = b.path(b.fmt("tools/{s}.zig", .{name})),
+            .target = b.graph.host,
+        }),
+    });
+}
+
+/// Runs a tool from this directory with `--year=<year>` and `--day=<day>` when known.
+fn runTool(b: *std.Build, tool: *std.Build.Step.Compile, year: ?u16, day: ?u8) *std.Build.Step.Run {
+    const run = b.addRunArtifact(tool);
+    run.setCwd(b.path("."));
+    if (year) |y| run.addArg(b.fmt("--year={d}", .{y}));
+    if (day) |d| run.addArg(b.fmt("--day={d}", .{d}));
+    run.has_side_effects = true;
+    return run;
 }
 
 fn solutionPath(b: *std.Build, day: Day) []const u8 {
