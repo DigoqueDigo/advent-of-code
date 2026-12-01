@@ -4,6 +4,10 @@
 # Ruby
 Gemfile.lock
 
+# Zig
+.zig-cache/
+zig-out/
+
 # Puzzle inputs and puzzle text must not be redistributed
 # https://adventofcode.com/about#faq_copying
 input.txt
