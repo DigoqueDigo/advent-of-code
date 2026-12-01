@@ -1,2 +1,10 @@
+# Secrets (AOC_COOKIE)
 .env
+
+# Ruby
 Gemfile.lock
+
+# Puzzle inputs and puzzle text must not be redistributed
+# https://adventofcode.com/about#faq_copying
+input.txt
+part_*.md
